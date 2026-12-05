@@ -1,0 +1,764 @@
+<Window x:Class="VirtualDJPerformanceOptimizer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VDJ Optimizer v1.0"
+        Icon="pack://application:,,,/app_icon.ico"
+        Width="1320" Height="850"
+        MinWidth="1120" MinHeight="740"
+        WindowStartupLocation="CenterScreen"
+        Background="#121316"
+        Foreground="#F4F4F6"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="#191B20"/>
+            <Setter Property="BorderBrush" Value="#2A2D36"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+
+        <Style x:Key="SubPanelBorder" TargetType="Border">
+            <Setter Property="Background" Value="#14161A"/>
+            <Setter Property="BorderBrush" Value="#262932"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+
+        <Style x:Key="NeutralButton" TargetType="Button">
+            <Setter Property="Background" Value="#23262F"/>
+            <Setter Property="Foreground" Value="#F4F4F6"/>
+            <Setter Property="BorderBrush" Value="#383C47"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <Border x:Name="hover" Background="#FFFFFF" Opacity="0" CornerRadius="6" IsHitTestVisible="False"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="hover" Property="Opacity" Value="0.08"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="hover" Property="Opacity" Value="0"/>
+                                <Setter TargetName="bd" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                                <Setter TargetName="hover" Property="Opacity" Value="0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryRedButton" TargetType="Button" BasedOn="{StaticResource NeutralButton}">
+            <Setter Property="Background" Value="#E11D48"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#FB7185"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="AccentOutlineButton" TargetType="Button" BasedOn="{StaticResource NeutralButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FDA4AF"/>
+            <Setter Property="BorderBrush" Value="#E11D48"/>
+        </Style>
+
+        <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource NeutralButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#C4C4CC"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style TargetType="ToolTip">
+            <Setter Property="Background" Value="#23262F"/>
+            <Setter Property="Foreground" Value="#F4F4F6"/>
+            <Setter Property="BorderBrush" Value="#525866"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" MaxWidth="340" FontSize="12"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="HelpIcon" TargetType="Border">
+            <Setter Property="Width" Value="15"/>
+            <Setter Property="Height" Value="15"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Background" Value="#262932"/>
+            <Setter Property="BorderBrush" Value="#525866"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Help"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="150"/>
+            <Setter Property="ToolTipService.ShowDuration" Value="30000"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E11D48"/>
+                    <Setter Property="BorderBrush" Value="#FB7185"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E4E4E7"/>
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#121316"/>
+            <Setter Property="Foreground" Value="#F4F4F6"/>
+            <Setter Property="CaretBrush" Value="#F4F4F6"/>
+            <Setter Property="BorderBrush" Value="#343842"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#1E2028"/>
+            <Setter Property="Foreground" Value="#121316"/>
+            <Setter Property="BorderBrush" Value="#343842"/>
+            <Setter Property="Padding" Value="8,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" Background="#191B20" BorderBrush="#2A2D36" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0" Width="48" Height="48" Margin="0,0,14,0" VerticalAlignment="Center">
+                    <Ellipse Fill="#121316" Stroke="#3F3F46" StrokeThickness="2"/>
+                    <Ellipse Margin="5" Stroke="#E11D48" StrokeThickness="3.2"/>
+                    <Ellipse Margin="11" Fill="#20222A" Stroke="#52525B" StrokeThickness="1"/>
+                    <Ellipse Width="12" Height="12" Fill="#F4F4F6"/>
+                    <Ellipse Width="4.5" Height="4.5" Fill="#E11D48"/>
+                    <Line X1="36" Y1="10" X2="29" Y2="27" Stroke="#F4F4F6" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                    <Ellipse Width="5" Height="5" Fill="#E11D48" Stroke="#F4F4F6" StrokeThickness="1" Margin="26.5,24.5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                </Grid>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="VDJ" FontSize="22" FontWeight="Black" Foreground="#E11D48" Margin="0,0,7,0"/>
+                        <TextBlock Text="OPTIMIZER" FontSize="22" FontWeight="Bold" Foreground="#F4F4F6" VerticalAlignment="Center"/>
+                        <Border Background="#2A1219" BorderBrush="#E11D48" BorderThickness="1" CornerRadius="10" Padding="9,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="v1.0" FontSize="10.5" FontWeight="Bold" Foreground="#FDA4AF"/>
+                        </Border>
+                        <Border x:Name="BadgeRecommended" Background="#1A2622" BorderBrush="#10B981" BorderThickness="1" CornerRadius="10" Padding="9,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtRecommendedBadge" Text="Recommended: Live / Zero Spikes" FontSize="10.5" FontWeight="SemiBold" Foreground="#6EE7B7"/>
+                        </Border>
+                    </StackPanel>
+
+                    <Grid Margin="0,5,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="settings.xml:" FontSize="11.5" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtXmlPath" Grid.Column="1" Text="C:\Users\...\settings.xml" FontSize="11.5" FontWeight="SemiBold" Foreground="#E4E4E7" Margin="6,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                        <Button x:Name="BtnChangePath" Grid.Column="2" Content="Change Path" Style="{StaticResource NeutralButton}" Padding="8,2" FontSize="11" Margin="8,0,0,0" Click="BtnBrowseXml_Click"/>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Border x:Name="BadgeVdjStatus" Background="#1E2923" BorderBrush="#10B981" BorderThickness="1" CornerRadius="12" Padding="12,4" Margin="0,0,0,7" HorizontalAlignment="Right">
+                        <TextBlock x:Name="TxtVdjStatus" Text="• VirtualDJ closed (Ready to save)" FontSize="11.5" FontWeight="SemiBold" Foreground="#6EE7B7"/>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="BtnRestartVdj" Content="▶ Start / Restart VDJ" Style="{StaticResource NeutralButton}" Padding="10,5" FontSize="11.5" Click="BtnRestartVdj_Click"/>
+                        <Button x:Name="BtnRefreshStatus" Content="↻ Status" Style="{StaticResource NeutralButton}" Padding="9,5" FontSize="11.5" Margin="6,0,0,0" Click="BtnRefreshStatus_Click"/>
+                        <Button x:Name="BtnCheckUpdates" Content="🔄 Check Updates" Style="{StaticResource NeutralButton}" Padding="10,5" FontSize="11.5" Margin="6,0,0,0" Click="BtnCheckUpdates_Click"/>
+                        <Button x:Name="BtnMinimizeToTray" Content="🗕 Tray" Style="{StaticResource NeutralButton}" Padding="9,5" FontSize="11.5" Margin="6,0,0,0" ToolTip="Minimizar a la bandeja del sistema" Click="BtnMinimizeToTray_Click"/>
+                        <Button x:Name="BtnToggleLanguage" Content="🌐 EN" Style="{StaticResource AccentOutlineButton}" Padding="10,5" FontSize="11.5" Margin="6,0,0,0" ToolTip="Cambiar idioma de la interfaz (Español / English)" Click="BtnToggleLanguage_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+            <StackPanel>
+                <!-- SECCIÓN 1: HARDWARE DETECTADO + RECOMENDACIÓN -->
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,6,0" Padding="12,10">
+                        <StackPanel>
+                            <TextBlock x:Name="LblCardCpu" Text="PROCESSOR (CPU)" FontSize="10" FontWeight="Bold" Foreground="#E11D48"/>
+                            <TextBlock x:Name="TxtCpuInfo" Text="Detecting CPU..." FontSize="12" FontWeight="SemiBold" Foreground="#F4F4F6" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="3,0" Padding="12,10">
+                        <StackPanel>
+                            <TextBlock x:Name="LblCardGpu" Text="GRAPHICS (GPU)" FontSize="10" FontWeight="Bold" Foreground="#C4C4CC"/>
+                            <TextBlock x:Name="TxtGpuInfo" Text="Detecting GPU..." FontSize="12" FontWeight="SemiBold" Foreground="#F4F4F6" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource CardBorder}" Margin="3,0" Padding="12,10">
+                        <StackPanel>
+                            <TextBlock x:Name="LblCardRam" Text="MEMORY (RAM)" FontSize="10" FontWeight="Bold" Foreground="#C4C4CC"/>
+                            <TextBlock x:Name="TxtRamInfo" Text="Detecting RAM..." FontSize="12" FontWeight="SemiBold" Foreground="#F4F4F6" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="3" Style="{StaticResource CardBorder}" Margin="6,0,0,0" Padding="12,10">
+                        <StackPanel>
+                            <TextBlock x:Name="LblCardDisk" Text="STORAGE" FontSize="10" FontWeight="Bold" Foreground="#C4C4CC"/>
+                            <TextBlock x:Name="TxtDiskInfo" Text="Detecting storage..." FontSize="12" FontWeight="SemiBold" Foreground="#F4F4F6" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Style="{StaticResource SubPanelBorder}" Margin="0,0,0,12" Padding="12,7">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="TxtHardwareRec" Grid.Column="0" Text="" FontSize="11.5" Foreground="#D4D4D8" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                        <Button x:Name="BtnApplyRecommended" Grid.Column="1" Content="Use Recommended" Style="{StaticResource NeutralButton}" Padding="10,4" FontSize="11" Margin="10,0,0,0" Click="BtnApplyRecommended_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- SECCIÓN 2: SELECTOR DE PERFIL Y TARJETAS -->
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="4" Height="14" Background="#E11D48" CornerRadius="2" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="LblSecProfiles" Text="PERFORMANCE PROFILES" FontSize="11" FontWeight="Bold" Foreground="#F4F4F6"/>
+                        <Border x:Name="BadgeCustomProfile" Visibility="Collapsed" Background="#3B2A0A" BorderBrush="#F59E0B" BorderThickness="1" CornerRadius="8" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtBadgeCustom" Text="CUSTOM" FontSize="9.5" FontWeight="Bold" Foreground="#FDE68A"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="LblSelectedProfile" Text="Selected profile:" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="CmbProfileSelector" Width="225" FontSize="11.5" SelectionChanged="CmbProfileSelector_SelectionChanged">
+                            <ComboBoxItem x:Name="CmbProfLive" Tag="En Vivo / Cero Picos" Content="Live / Zero Spikes"/>
+                            <ComboBoxItem x:Name="CmbProfBalanced" Tag="Equilibrado / Stream" Content="Balanced / Stream"/>
+                            <ComboBoxItem x:Name="CmbProfBatch" Tag="Preparación Batch" Content="Batch Preparation"/>
+                            <ComboBoxItem x:Name="CmbProfMax" Tag="Calidad Máxima" Content="Maximum Quality"/>
+                            <ComboBoxItem x:Name="CmbProfMyCustom" Tag="Mi Perfil Personalizado" Content="My Custom Profile"/>
+                            <ComboBoxItem x:Name="CmbProfCustom" Tag="Configuración Personalizada" Content="Custom Configuration"/>
+                        </ComboBox>
+                        <Border x:Name="BadgeSyncState" Background="#23262F" BorderBrush="#383C47" BorderThickness="1" CornerRadius="8" Padding="9,3" Margin="8,0,0,0" VerticalAlignment="Center"
+                                ToolTip="Guardado en XML: lo que ves en pantalla ya está escrito en settings.xml. Sin guardar: hay cambios solo en pantalla; usa Guardar Cambios abajo.">
+                            <TextBlock x:Name="TxtSyncState" Text="Saved in XML" FontSize="10.5" FontWeight="Bold" Foreground="#6EE7B7"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock x:Name="TxtProfileHint" Text="" FontSize="12" Foreground="#C4C4CC" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- En Vivo -->
+                    <Border x:Name="CardPresetLive" Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,6,0">
+                        <DockPanel>
+                            <Button x:Name="BtnPresetLiveAction" DockPanel.Dock="Bottom" Content="Select Live" Style="{StaticResource NeutralButton}" Margin="0,10,0,0" Click="BtnPresetLive_Click"/>
+                            <StackPanel>
+                                <DockPanel LastChildFill="False">
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <TextBlock x:Name="TxtTitleLive" Text="Live / Zero Spikes" FontSize="13.5" FontWeight="Bold" Foreground="#F4F4F6"/>
+                                        <Border Background="#272A34" CornerRadius="4" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="#D4D4D8"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <Border x:Name="BadgeRecLive" DockPanel.Dock="Right" Visibility="Collapsed" Background="#1A2622" BorderBrush="#10B981" BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtBadgeRecLive" Text="RECOMMENDED" FontSize="9" FontWeight="Bold" Foreground="#6EE7B7"/>
+                                    </Border>
+                                    <Border x:Name="BadgeActiveLive" DockPanel.Dock="Right" Visibility="Collapsed" Background="#E11D48" CornerRadius="4" Padding="6,1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtBadgeActLive" Text="ACTIVE PROFILE" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                    </Border>
+                                </DockPanel>
+                                <TextBlock x:Name="TxtSubLive" Text="25% CPU • High Audio" FontSize="11" FontWeight="SemiBold" Foreground="#D4D4D8" Margin="0,4,0,5"/>
+                                <TextBlock x:Name="TxtDescLive" Text="Glitch-free live mixing. Stems restricted to pre-prepared tracks, reduced background priority, and no auto-downloads." FontSize="12" Foreground="#C4C4CC" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Equilibrado -->
+                    <Border x:Name="CardPresetBalanced" Grid.Column="1" Style="{StaticResource CardBorder}" Margin="3,0">
+                        <DockPanel>
+                            <Button x:Name="BtnPresetBalancedAction" DockPanel.Dock="Bottom" Content="Select Balanced" Style="{StaticResource NeutralButton}" Margin="0,10,0,0" Click="BtnPresetBalanced_Click"/>
+                            <StackPanel>
+                                <DockPanel LastChildFill="False">
+                                    <TextBlock x:Name="TxtTitleBalanced" DockPanel.Dock="Left" Text="Balanced / Stream" FontSize="13.5" FontWeight="Bold" Foreground="#F4F4F6"/>
+                                    <Border x:Name="BadgeRecBalanced" DockPanel.Dock="Right" Visibility="Collapsed" Background="#1A2622" BorderBrush="#10B981" BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtBadgeRecBalanced" Text="RECOMMENDED" FontSize="9" FontWeight="Bold" Foreground="#6EE7B7"/>
+                                    </Border>
+                                    <Border x:Name="BadgeActiveBalanced" DockPanel.Dock="Right" Visibility="Collapsed" Background="#E11D48" CornerRadius="4" Padding="6,1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtBadgeActBalanced" Text="ACTIVE PROFILE" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                    </Border>
+                                </DockPanel>
+                                <TextBlock x:Name="TxtSubBalanced" Text="50% CPU • Normal" FontSize="11" FontWeight="SemiBold" Foreground="#D4D4D8" Margin="0,4,0,5"/>
+                                <TextBlock x:Name="TxtDescBalanced" Text="Ideal for mixing with on-demand Stems while running OBS, recording, or a browser without saturating the CPU." FontSize="12" Foreground="#C4C4CC" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Batch -->
+                    <Border x:Name="CardPresetBatch" Grid.Column="2" Style="{StaticResource CardBorder}" Margin="3,0">
+                        <DockPanel>
+                            <Button x:Name="BtnPresetBatchAction" DockPanel.Dock="Bottom" Content="Select Batch" Style="{StaticResource NeutralButton}" Margin="0,10,0,0" Click="BtnPresetBatch_Click"/>
+                            <StackPanel>
+                                <DockPanel LastChildFill="False">
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <TextBlock x:Name="TxtTitleBatch" Text="Batch Preparation" FontSize="13.5" FontWeight="Bold" Foreground="#F4F4F6"/>
+                                        <Border Background="#272A34" CornerRadius="4" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="BATCH" FontSize="9" FontWeight="Bold" Foreground="#E4E4E7"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <Border x:Name="BadgeRecBatch" DockPanel.Dock="Right" Visibility="Collapsed" Background="#1A2622" BorderBrush="#10B981" BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtBadgeRecBatch" Text="RECOMMENDED" FontSize="9" FontWeight="Bold" Foreground="#6EE7B7"/>
+                                    </Border>
+                                    <Border x:Name="BadgeActiveBatch" DockPanel.Dock="Right" Visibility="Collapsed" Background="#E11D48" CornerRadius="4" Padding="6,1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtBadgeActBatch" Text="ACTIVE PROFILE" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                    </Border>
+                                </DockPanel>
+                                <TextBlock x:Name="TxtSubBatch" Text="75% CPU • Background" FontSize="11" FontWeight="SemiBold" Foreground="#D4D4D8" Margin="0,4,0,5"/>
+                                <TextBlock x:Name="TxtDescBatch" Text="For analyzing large folders or pre-computing and saving Stems before a gig without freezing Windows." FontSize="12" Foreground="#C4C4CC" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Calidad Máxima -->
+                    <Border x:Name="CardPresetMax" Grid.Column="3" Style="{StaticResource CardBorder}" Margin="6,0,0,0">
+                        <DockPanel>
+                            <Button x:Name="BtnPresetMaxAction" DockPanel.Dock="Bottom" Content="Select Max Quality" Style="{StaticResource NeutralButton}" Margin="0,10,0,0" Click="BtnPresetMax_Click"/>
+                            <StackPanel>
+                                <DockPanel LastChildFill="False">
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <TextBlock x:Name="TxtTitleMax" Text="Maximum Quality" FontSize="13.5" FontWeight="Bold" Foreground="#F4F4F6"/>
+                                        <Border Background="#272A34" CornerRadius="4" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="STUDIO" FontSize="9" FontWeight="Bold" Foreground="#E4E4E7"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <Border x:Name="BadgeRecMax" DockPanel.Dock="Right" Visibility="Collapsed" Background="#1A2622" BorderBrush="#10B981" BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtBadgeRecMax" Text="RECOMMENDED" FontSize="9" FontWeight="Bold" Foreground="#6EE7B7"/>
+                                    </Border>
+                                    <Border x:Name="BadgeActiveMax" DockPanel.Dock="Right" Visibility="Collapsed" Background="#E11D48" CornerRadius="4" Padding="6,1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtBadgeActMax" Text="ACTIVE PROFILE" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                    </Border>
+                                </DockPanel>
+                                <TextBlock x:Name="TxtSubMax" Text="100% CPU • High Power" FontSize="11" FontWeight="SemiBold" Foreground="#D4D4D8" Margin="0,4,0,5"/>
+                                <TextBlock x:Name="TxtDescMax" Text="Studio setup with dedicated GPU and strong cooling. Unlimited real-time Stems, Key Lock 4, Scratch 32, and 60 FPS." FontSize="12" Foreground="#C4C4CC" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <!-- SECCIÓN 3: CONTROL DE CPU, PRIORIDAD Y AUTOMATIZACIÓN -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
+                    <Border Width="4" Height="14" Background="#E11D48" CornerRadius="2" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="LblSecCpu" Text="CPU AFFINITY, PROCESS PRIORITY &amp; AUTOMATION" FontSize="11" FontWeight="Bold" Foreground="#F4F4F6"/>
+                </StackPanel>
+
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="230"/>
+                                <ColumnDefinition Width="350"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock x:Name="LblThreads" Text="Assigned logical CPU threads:" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                    <Border x:Name="HelpThreads" Style="{StaticResource HelpIcon}" ToolTip="Number of logical processor threads VirtualDJ is allowed to use.">
+                                        <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </StackPanel>
+                                <ComboBox x:Name="CmbThreads" SelectionChanged="AnySettingChanged"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock x:Name="LblPriority" Text="Windows process priority:" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                    <Border x:Name="HelpPriority" Style="{StaticResource HelpIcon}" ToolTip="Windows OS scheduling priority for VirtualDJ.">
+                                        <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </StackPanel>
+                                <ComboBox x:Name="CmbPriority" SelectionChanged="AnySettingChanged">
+                                    <ComboBoxItem x:Name="CmbPrioAboveNormal" Tag="AboveNormal" Content="AboveNormal — High (protects audio)"/>
+                                    <ComboBoxItem x:Name="CmbPrioNormal" Tag="Normal" Content="Normal — Windows default"/>
+                                    <ComboBoxItem x:Name="CmbPrioBelowNormal" Tag="BelowNormal" Content="BelowNormal — Background / Batch"/>
+                                    <ComboBoxItem x:Name="CmbPrioHigh" Tag="High" Content="High — Maximum (only without OBS or heavy apps)"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                                <TextBlock x:Name="LblVdjExe" Text="virtualdj.exe executable path:" FontSize="12" Foreground="#C4C4CC" Margin="0,0,0,4"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtVdjExePath" Grid.Column="0" TextChanged="AnySettingChanged"/>
+                                    <Button Grid.Column="1" Content="..." Style="{StaticResource NeutralButton}" Padding="10,4" Margin="4,0,0,0" Click="BtnBrowseExe_Click"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Bottom">
+                                <Button x:Name="BtnSaveMyProfile" Content="★ Save My Profile" Style="{StaticResource NeutralButton}" Click="BtnSaveCustomProfile_Click"/>
+                                <Button x:Name="BtnLoadMyProfile" Content="Load My Profile" Style="{StaticResource NeutralButton}" Margin="6,0,0,0" Click="BtnLoadCustomProfile_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Style="{StaticResource SubPanelBorder}" Padding="12,9">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="LblAutoOptions" Text="AUTOMATIC OPTIONS" FontSize="10" FontWeight="Bold" Foreground="#9A9AA6" Margin="0,0,0,4"/>
+                                    <WrapPanel>
+                                        <CheckBox x:Name="ChkAutoWatch" IsChecked="True" Margin="0,3,18,3"
+                                                  Content="Background tray watcher (auto-applies CPU &amp; priority when VirtualDJ launches)"
+                                                  Checked="ChkAutoWatch_Changed" Unchecked="ChkAutoWatch_Changed"/>
+                                        <CheckBox x:Name="ChkStartWithWindows" IsChecked="False" Margin="0,3"
+                                                  Content="Start with Windows minimized to tray"
+                                                  Checked="ChkStartWithWindows_Changed" Unchecked="ChkStartWithWindows_Changed"/>
+                                    </WrapPanel>
+                                </StackPanel>
+
+                                <Border Grid.Column="1" BorderBrush="#2F323C" BorderThickness="1,0,0,0" Margin="16,0,0,0" Padding="16,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock x:Name="LblActions" Text="ACTIONS" FontSize="10" FontWeight="Bold" Foreground="#9A9AA6" Margin="0,0,0,5"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="BtnApplyCpuNow" Content="⚡ Apply CPU Now" Style="{StaticResource NeutralButton}" Padding="10,5" FontSize="11.5" Click="BtnApplyCpuNow_Click"
+                                                    ToolTip="Applies thread affinity and priority to a running VirtualDJ instance without modifying settings.xml."/>
+                                            <Button x:Name="BtnCreateShortcut" Content="🖥 Create Desktop Shortcut" Style="{StaticResource NeutralButton}" Padding="11,5" FontSize="11.5" Margin="6,0,0,0" Click="BtnCreateShortcut_Click"
+                                                    ToolTip="Creates a desktop shortcut that launches VirtualDJ with your CPU threads and priority."/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- SECCIÓN 4: PARÁMETROS SETTINGS.XML -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,6">
+                    <Border Width="4" Height="14" Background="#E11D48" CornerRadius="2" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="LblSecXml" Text="SETTINGS.XML PARAMETERS (AUDIO ENGINE, STEMS &amp; INTERFACE)" FontSize="11" FontWeight="Bold" Foreground="#F4F4F6"/>
+                </StackPanel>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Izquierda -->
+                    <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,6,0">
+                        <StackPanel>
+                            <TextBlock x:Name="LblCardStems" Text="Stems Engine &amp; DSP Processing" FontSize="13" FontWeight="Bold" Foreground="#F4F4F6" Margin="0,0,0,10"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock x:Name="LblStemsRealtime" Text="Real-time Stems separation (stemsRealtimeSeparation):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                <Border x:Name="HelpStemsRealtime" Style="{StaticResource HelpIcon}" ToolTip="Controls when VirtualDJ computes Stems.">
+                                    <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                            <ComboBox x:Name="CmbStemsRealtime" Margin="0,0,0,13" SelectionChanged="AnySettingChanged">
+                                <ComboBoxItem x:Name="CmbStemsRtPrepared" Tag="Prepared" Content="Prepared (Pre-prepared tracks only — Zero spikes)"/>
+                                <ComboBoxItem x:Name="CmbStemsRtAuto" Tag="Automatic" Content="Automatic (On-demand real-time)"/>
+                                <ComboBoxItem x:Name="CmbStemsRtDisabled" Tag="Disabled" Content="Disabled"/>
+                            </ComboBox>
+
+                            <Grid Margin="0,0,0,13">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock x:Name="LblStemsGpu" Text="GPU acceleration (stemsGPU):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                        <Border x:Name="HelpStemsGpu" Style="{StaticResource HelpIcon}" ToolTip="Whether Stems separation uses GPU acceleration.">
+                                            <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <ComboBox x:Name="CmbStemsGpu" SelectionChanged="AnySettingChanged">
+                                        <ComboBoxItem x:Name="CmbStemsGpuAuto" Tag="Automatic" Content="Automatic (Auto GPU)"/>
+                                        <ComboBoxItem x:Name="CmbStemsGpuDisabled" Tag="Disabled" Content="Disabled (CPU only)"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock x:Name="LblStemsSaved" Text="Save Stems (stemsSavedStems):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                        <Border x:Name="HelpStemsSaved" Style="{StaticResource HelpIcon}" ToolTip="When computed Stems are saved to disk.">
+                                            <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <ComboBox x:Name="CmbStemsSaved" SelectionChanged="AnySettingChanged">
+                                        <ComboBoxItem x:Name="CmbStemsSavedManual" Tag="Manual" Content="Manual (Prevents disk I/O spikes)"/>
+                                        <ComboBoxItem x:Name="CmbStemsSavedAuto" Tag="Automatic" Content="Automatic (Save to disk)"/>
+                                        <ComboBoxItem x:Name="CmbStemsSavedDisabled" Tag="Disabled" Content="Disabled (Do not save)"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock x:Name="LblStemsFix" Text="Stems preparation mitigation (stemsFix):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                <Border x:Name="HelpStemsFix" Style="{StaticResource HelpIcon}" ToolTip="Throttling options if preparing Stems overloads the system.">
+                                    <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                            <WrapPanel Margin="0,0,0,13">
+                                <CheckBox x:Name="ChkFixNoGpu" Content="Don't use GPU" Margin="0,0,14,0" Click="AnySettingChanged"/>
+                                <CheckBox x:Name="ChkFixLowerPrio" Content="Lower priority" Margin="0,0,14,0" Click="AnySettingChanged"/>
+                                <CheckBox x:Name="ChkFixReducedQual" Content="Prepare with reduced quality" Click="AnySettingChanged"/>
+                            </WrapPanel>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock x:Name="LblPitchQuality" Text="Pitch / Key Lock (pitchQuality):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                        <Border x:Name="HelpPitchQuality" Style="{StaticResource HelpIcon}" ToolTip="Key Lock / pitch stretching algorithm quality.">
+                                            <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <ComboBox x:Name="CmbPitchQuality" SelectionChanged="AnySettingChanged">
+                                        <ComboBoxItem x:Name="CmbPitch1" Tag="1" Content="1 — Light (Minimum CPU)"/>
+                                        <ComboBoxItem x:Name="CmbPitch2" Tag="2" Content="2 — Balanced"/>
+                                        <ComboBoxItem x:Name="CmbPitch3" Tag="3" Content="3 — High"/>
+                                        <ComboBoxItem x:Name="CmbPitch4" Tag="4" Content="4 — Maximum fidelity"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock x:Name="LblScratchQuality" Text="Scratch filter (scratchFilterQuality):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                        <Border x:Name="HelpScratchQuality" Style="{StaticResource HelpIcon}" ToolTip="Filter precision during scratching.">
+                                            <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <ComboBox x:Name="CmbScratchQuality" SelectionChanged="AnySettingChanged">
+                                        <ComboBoxItem x:Name="CmbScratch14" Tag="14" Content="14 — Light standard"/>
+                                        <ComboBoxItem x:Name="CmbScratch20" Tag="20" Content="20 — Medium"/>
+                                        <ComboBoxItem x:Name="CmbScratch32" Tag="32" Content="32 — Maximum precision"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                <CheckBox x:Name="ChkUltraLatency" Content="Aggressive ultra-low latency (ultraLatency)" Click="AnySettingChanged"/>
+                                <Border x:Name="HelpUltraLatency" Style="{StaticResource HelpIcon}" ToolTip="Aggressive minimum latency mode.">
+                                    <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Derecha -->
+                    <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="6,0,0,0">
+                        <StackPanel>
+                            <TextBlock x:Name="LblCardTrack" Text="Track Loading, Interface &amp; Library" FontSize="13" FontWeight="Bold" Foreground="#F4F4F6" Margin="0,0,0,10"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock x:Name="LblSongLoadPrio" Text="Track loading thread priority (songLoadPriority):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                <Border x:Name="HelpSongLoadPrio" Style="{StaticResource HelpIcon}" ToolTip="Thread priority used when loading tracks into decks.">
+                                    <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                            <ComboBox x:Name="CmbSongLoadPriority" Margin="0,0,0,13" SelectionChanged="AnySettingChanged">
+                                <ComboBoxItem x:Name="CmbSongLoadIdle" Tag="idle" Content="Idle — Minimum (Idle only — Zero spikes)"/>
+                                <ComboBoxItem x:Name="CmbSongLoadLow" Tag="low" Content="Low"/>
+                                <ComboBoxItem x:Name="CmbSongLoadNormal" Tag="normal" Content="Normal — Standard"/>
+                                <ComboBoxItem x:Name="CmbSongLoadHigh" Tag="high" Content="High"/>
+                            </ComboBox>
+
+                            <Grid Margin="0,0,0,13">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock x:Name="LblPreloadMin" Text="RAM preload limit (min):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                        <Border x:Name="HelpPreloadMin" Style="{StaticResource HelpIcon}" ToolTip="Maximum track length (in minutes) preloaded into RAM.">
+                                            <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBox x:Name="TxtPreloadMin" Text="10" PreviewTextInput="NumericTextBox_PreviewTextInput" TextChanged="AnySettingChanged"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock x:Name="LblStemLenMin" Text="Stems max length (min):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                        <Border x:Name="HelpStemLenMin" Style="{StaticResource HelpIcon}" ToolTip="Maximum track length (in minutes) allowed for Stems computation.">
+                                            <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBox x:Name="TxtStemLenMin" Text="8" PreviewTextInput="NumericTextBox_PreviewTextInput" TextChanged="AnySettingChanged"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,13">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock x:Name="LblSkinGpu" Text="Interface GPU (skinUseLowPowerGPU):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                        <Border x:Name="HelpSkinGpu" Style="{StaticResource HelpIcon}" ToolTip="GPU power profile used to render the skin UI.">
+                                            <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <ComboBox x:Name="CmbSkinGpu" SelectionChanged="AnySettingChanged">
+                                        <ComboBoxItem x:Name="CmbSkinGpuLow" Tag="Low Power" Content="Low Power (Thermal saving)"/>
+                                        <ComboBoxItem x:Name="CmbSkinGpuAuto" Tag="Automatic" Content="Automatic"/>
+                                        <ComboBoxItem x:Name="CmbSkinGpuHigh" Tag="High Power" Content="High Power (Maximum smoothness)"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock x:Name="LblSkinFps" Text="Interface FPS (skinFPS):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                        <Border x:Name="HelpSkinFps" Style="{StaticResource HelpIcon}" ToolTip="UI rendering frame rate.">
+                                            <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <ComboBox x:Name="CmbSkinFps" SelectionChanged="AnySettingChanged">
+                                        <ComboBoxItem x:Name="CmbSkinFps30" Tag="30" Content="30 FPS (Stable)"/>
+                                        <ComboBoxItem x:Name="CmbSkinFps60" Tag="60" Content="60 FPS (Smooth)"/>
+                                        <ComboBoxItem x:Name="CmbSkinFps144" Tag="144" Content="144 FPS"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock x:Name="LblCoverDownload" Text="Automatic cover download (coverDownload):" FontSize="12" Foreground="#C4C4CC" VerticalAlignment="Center"/>
+                                <Border x:Name="HelpCoverDownload" Style="{StaticResource HelpIcon}" ToolTip="Automatically downloads album covers from the internet.">
+                                    <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                            <ComboBox x:Name="CmbCoverDownload" Margin="0,0,0,8" SelectionChanged="AnySettingChanged">
+                                <ComboBoxItem x:Name="CmbCoverNo" Tag="no" Content="no — Disabled (Prevents disk/network spikes)"/>
+                                <ComboBoxItem x:Name="CmbCoverYes" Tag="yes" Content="yes — Enabled"/>
+                            </ComboBox>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                <CheckBox x:Name="ChkGetTagsAuto" Content="Read metadata/tags automatically while browsing (getTagsAuto)" Click="AnySettingChanged"/>
+                                <Border x:Name="HelpGetTagsAuto" Style="{StaticResource HelpIcon}" ToolTip="Reads song tags while scrolling through folders.">
+                                    <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                <CheckBox x:Name="ChkAnalyzeOnView" Content="Analyze tracks automatically on folder view (analyzeSongsOnView)" Click="AnySettingChanged"/>
+                                <Border x:Name="HelpAnalyzeOnView" Style="{StaticResource HelpIcon}" ToolTip="Analyzes tracks automatically when opening a folder.">
+                                    <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                <CheckBox x:Name="ChkFasterStartup" Content="Experimental faster startup (experimentalFasterStartup)" IsChecked="True" Click="AnySettingChanged"/>
+                                <Border x:Name="HelpFasterStartup" Style="{StaticResource HelpIcon}" ToolTip="Experimental VirtualDJ option for faster startup.">
+                                    <TextBlock Text="?" FontSize="10" FontWeight="Bold" Foreground="#F4F4F6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- VISTA PREVIA DE CAMBIOS -->
+                <Border Style="{StaticResource CardBorder}" Margin="0,12,0,4">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                            <Ellipse x:Name="DotDiff" Width="8" Height="8" Fill="#10B981" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TxtDiffHeader" Text="Changes preview: none pending" FontSize="13" FontWeight="Bold" Foreground="#F4F4F6"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TxtDiffBody" Text="" FontFamily="Consolas" FontSize="12" Foreground="#D4D4D8" TextWrapping="Wrap" Margin="16,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- FOOTER -->
+        <Border Grid.Row="2" Background="#191B20" BorderBrush="#2A2D36" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,12,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnReloadXml" Content="↻ Reload XML" Style="{StaticResource GhostButton}" ToolTip="Discards pending on-screen changes and reloads settings.xml." Click="BtnReloadXml_Click"/>
+                    <Button x:Name="BtnRestoreBackup" Content="Restore Backup..." Style="{StaticResource GhostButton}" Foreground="#FDA4AF" Margin="4,0,0,0" ToolTip="Reemplaza settings.xml con un respaldo anterior. Pide confirmación antes de hacerlo." Click="BtnRestoreBackup_Click"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="DotDirty" Width="9" Height="9" Fill="#10B981" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                        <TextBlock x:Name="TxtDirty" Text="All saved" FontSize="12.5" FontWeight="SemiBold" Foreground="#6EE7B7"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtFooterStatus" Text="Ready." FontSize="11.5" Foreground="#C4C4CC" Margin="16,2,0,0" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnSaveChanges" Content="Save Changes" Style="{StaticResource AccentOutlineButton}" Padding="16,7" IsEnabled="False" Click="BtnSaveOnly_Click"/>
+                    <Button x:Name="BtnSaveAndLaunch" Content="Save &amp; Launch VDJ" Style="{StaticResource PrimaryRedButton}" Padding="16,7" Margin="8,0,0,0" Click="BtnSaveAndLaunch_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,17 @@
+# .NET / Visual Studio build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.cache
+
+# Standalone compiled output folders
+Build_*/
+Compilado_*/
+publish_out/
+
+# OS files
+.DS_Store
+Thumbs.db

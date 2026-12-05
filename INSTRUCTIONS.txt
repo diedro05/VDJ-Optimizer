@@ -1,0 +1,35 @@
+============================================================================
+  VDJ OPTIMIZER v1.0 — BUILD, GITHUB UPLOAD & AUTO-UPDATE GUIDE
+============================================================================
+
+1. GITHUB REPOSITORY CONFIGURATION (ALREADY SET):
+   UpdateService.cs is configured for your official repository:
+      public const string GitHubOwner = "diedro05";
+      public const string GitHubRepo = "VDJ-Optimizer";
+      public const string CurrentVersion = "1.0.0";
+
+2. HOW TO BUILD THE STANDALONE .EXE ON YOUR PC:
+   - Double-click:
+        build_exe.bat
+   - This builds a single self-contained executable at:
+        Build_v1.0\VDJOptimizer.exe
+   - The .NET 8 runtime is bundled inside, so any Windows 10/11 (x64) user
+     can download VDJOptimizer.exe and run it directly without installing
+     anything else.
+
+3. HOW TO PUBLISH RELEASE v1.0 ON GITHUB (AND ENABLE AUTO-UPDATES):
+   a) Push the project source files to:
+         https://github.com/diedro05/VDJ-Optimizer
+   b) Open your repository on GitHub -> "Releases" -> "Draft a new release".
+   c) In "Choose a tag", enter:
+         v1.0     (or v1.0.0 — the auto-updater supports both)
+   d) Under "Attach binaries", drag and drop:
+         Build_v1.0\VDJOptimizer.exe
+   e) Click "Publish release".
+
+   DONE!
+   - Whenever you publish a future update (e.g., v1.1.0), update CurrentVersion
+     in UpdateService.cs (and <Version> in VDJOptimizer.csproj) to "1.1.0",
+     run build_exe.bat, and publish a new GitHub Release with tag v1.1.0
+     attaching the new VDJOptimizer.exe.
+============================================================================
