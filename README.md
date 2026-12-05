@@ -26,7 +26,7 @@ Native Windows performance utility built with **.NET 8 (WPF)** to safely manage 
 1. Go to the [**Releases**](https://github.com/diedro05/VDJ-Optimizer/releases/latest) page.
 2. Download **`VDJOptimizer.exe`** (standalone self-contained Windows 10/11 x64 executable — no .NET runtime installation required).
 3. Double-click `VDJOptimizer.exe` to run.
-
+> **Note on Windows SmartScreen:** Because `VDJOptimizer.exe` is an independent open-source binary without a commercial code-signing certificate, Windows Defender SmartScreen may display a *"Windows protected your PC"* prompt on first launch. Click **More info** → **Run anyway** to proceed.
 ---
 
 ## Build from Source
