@@ -8,6 +8,7 @@
 Native Windows performance utility built with **.NET 8 (WPF)** to safely manage `settings.xml` profiles, optimize Stems & audio engine parameters, and enforce CPU thread affinity and Windows process priority for **VirtualDJ**.
 
 ---
+<img width="2560" height="1440" alt="screenshot" src="https://github.com/user-attachments/assets/4ae81cdb-75b6-43af-9265-6abeef7f0fbb" />
 
 ## Key Features
 
